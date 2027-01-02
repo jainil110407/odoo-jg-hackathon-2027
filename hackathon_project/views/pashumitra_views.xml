@@ -1,337 +1,54 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Resources -->
-    <record id="view_pm_resource_list" model="ir.ui.view">
-        <field name="name">pm.resource.list</field>
-        <field name="model">pm.resource</field>
-        <field name="arch" type="xml">
-            <list>
-                <field name="name"/>
-                <field name="resource_type"/>
-                <field name="is_senior"/>
-                <field name="active"/>
-            </list>
-        </field>
-    </record>
-    <record id="view_pm_resource_form" model="ir.ui.view">
-        <field name="name">pm.resource.form</field>
-        <field name="model">pm.resource</field>
-        <field name="arch" type="xml">
-            <form>
-                <sheet>
-                    <group>
-                        <field name="name"/>
-                        <field name="resource_type"/>
-                        <field name="is_senior" invisible="resource_type != 'groomer'"/>
-                        <field name="active"/>
-                    </group>
-                </sheet>
-            </form>
-        </field>
-    </record>
-    <record id="action_pm_resource" model="ir.actions.act_window">
-        <field name="name">Staff &amp; Facilities</field>
-        <field name="res_model">pm.resource</field>
-        <field name="view_mode">list,form</field>
-    </record>
-
     <!-- Pets -->
-    <record id="view_pm_pet_list" model="ir.ui.view">
-        <field name="name">pm.pet.list</field>
-        <field name="model">pm.pet</field>
-        <field name="arch" type="xml">
-            <list>
-                <field name="name"/>
-                <field name="owner_id"/>
-                <field name="species"/>
-                <field name="breed"/>
-                <field name="age_months"/>
-                <field name="weight_kg"/>
-                <field name="temperament"/>
-                <field name="has_wellness_plan"/>
-            </list>
-        </field>
+    <record id="view_pashumitra_pet_list" model="ir.ui.view">
+        <field name="name">pashumitra.pet.list</field><field name="model">pashumitra.pet</field>
+        <field name="arch" type="xml"><list string="Pets"><field name="name"/><field name="owner_id"/><field name="species"/><field name="breed"/><field name="weight_kg"/><field name="temperament"/></list></field>
     </record>
-    <record id="view_pm_pet_form" model="ir.ui.view">
-        <field name="name">pm.pet.form</field>
-        <field name="model">pm.pet</field>
-        <field name="arch" type="xml">
-            <form>
-                <sheet>
-                    <field name="photo" widget="image" class="oe_avatar"/>
-                    <group>
-                        <group string="Pet Details">
-                            <field name="name"/>
-                            <field name="species"/>
-                            <field name="breed"/>
-                            <field name="age_months"/>
-                            <field name="weight_kg"/>
-                            <field name="temperament"/>
-                        </group>
-                        <group string="Pet Parent">
-                            <field name="owner_id"/>
-                            <field name="has_wellness_plan"/>
-                            <field name="allergies"/>
-                            <field name="certificate_file" filename="certificate_name"/>
-                            <field name="certificate_name" invisible="1"/>
-                        </group>
-                    </group>
-                    <notebook>
-                        <page string="Vaccinations">
-                            <field name="vaccine_ids">
-                                <list editable="bottom">
-                                    <field name="vaccine_name"/>
-                                    <field name="given_date"/>
-                                    <field name="due_date"/>
-                                    <field name="is_due_soon"/>
-                                </list>
-                            </field>
-                        </page>
-                        <page string="Visits &amp; Appointments">
-                            <field name="visit_ids" readonly="1">
-                                <list>
-                                    <field name="name"/>
-                                    <field name="service_type"/>
-                                    <field name="start_dt"/>
-                                    <field name="state"/>
-                                </list>
-                            </field>
-                        </page>
-                    </notebook>
-                </sheet>
-            </form>
-        </field>
+    <record id="view_pashumitra_pet_form" model="ir.ui.view">
+        <field name="name">pashumitra.pet.form</field><field name="model">pashumitra.pet</field>
+        <field name="arch" type="xml"><form string="Pet"><sheet><group><group><field name="name"/><field name="owner_id"/><field name="species"/><field name="breed"/></group><group><field name="age_months"/><field name="weight_kg"/><field name="temperament"/><field name="photo" widget="image"/></group></group><notebook><page string="Health"><field name="allergies"/><field name="vaccine_certificate"/></page></notebook></sheet></form></field>
     </record>
-    <record id="action_pm_pet" model="ir.actions.act_window">
-        <field name="name">Pets</field>
-        <field name="res_model">pm.pet</field>
-        <field name="view_mode">list,form</field>
-    </record>
-
-    <!-- Vaccinations -->
-    <record id="view_pm_vaccine_list" model="ir.ui.view">
-        <field name="name">pm.vaccine.list</field>
-        <field name="model">pm.vaccine</field>
-        <field name="arch" type="xml">
-            <list decoration-warning="is_due_soon">
-                <field name="pet_id"/>
-                <field name="vaccine_name"/>
-                <field name="given_date"/>
-                <field name="due_date"/>
-                <field name="is_due_soon"/>
-            </list>
-        </field>
-    </record>
-    <record id="view_pm_vaccine_form" model="ir.ui.view">
-        <field name="name">pm.vaccine.form</field>
-        <field name="model">pm.vaccine</field>
-        <field name="arch" type="xml">
-            <form>
-                <sheet>
-                    <group>
-                        <field name="pet_id"/>
-                        <field name="vaccine_name"/>
-                        <field name="given_date"/>
-                        <field name="due_date"/>
-                        <field name="is_due_soon" readonly="1"/>
-                    </group>
-                </sheet>
-            </form>
-        </field>
-    </record>
-    <record id="action_pm_vaccine" model="ir.actions.act_window">
-        <field name="name">Vaccinations</field>
-        <field name="res_model">pm.vaccine</field>
-        <field name="view_mode">list,form</field>
-    </record>
-
-    <!-- Pharmacy Inventory -->
-    <record id="view_pm_inventory_list" model="ir.ui.view">
-        <field name="name">pm.inventory.list</field>
-        <field name="model">pm.inventory</field>
-        <field name="arch" type="xml">
-            <list decoration-danger="low_stock_alert" decoration-warning="expiring_soon">
-                <field name="name"/>
-                <field name="item_kind"/>
-                <field name="qty_on_hand"/>
-                <field name="reorder_level"/>
-                <field name="unit_price"/>
-                <field name="expiry_date"/>
-                <field name="low_stock_alert"/>
-                <field name="expiring_soon"/>
-            </list>
-        </field>
-    </record>
-    <record id="view_pm_inventory_form" model="ir.ui.view">
-        <field name="name">pm.inventory.form</field>
-        <field name="model">pm.inventory</field>
-        <field name="arch" type="xml">
-            <form>
-                <sheet>
-                    <group>
-                        <field name="name"/>
-                        <field name="item_kind"/>
-                        <field name="qty_on_hand"/>
-                        <field name="reorder_level"/>
-                        <field name="unit_price"/>
-                        <field name="expiry_date"/>
-                    </group>
-                    <group string="Alerts">
-                        <field name="low_stock_alert" readonly="1"/>
-                        <field name="expiring_soon" readonly="1"/>
-                    </group>
-                </sheet>
-            </form>
-        </field>
-    </record>
-    <record id="action_pm_inventory" model="ir.actions.act_window">
-        <field name="name">Pharmacy Inventory</field>
-        <field name="res_model">pm.inventory</field>
-        <field name="view_mode">list,form</field>
-    </record>
+    <record id="view_pashumitra_pet_search" model="ir.ui.view"><field name="name">pashumitra.pet.search</field><field name="model">pashumitra.pet</field><field name="arch" type="xml"><search><field name="name"/><field name="owner_id"/><filter name="dogs" string="Dogs" domain="[('species','=','dog')]"/><filter name="cats" string="Cats" domain="[('species','=','cat')]"/></search></field></record>
+    <record id="action_pashumitra_pet" model="ir.actions.act_window"><field name="name">Pets</field><field name="res_model">pashumitra.pet</field><field name="view_mode">list,form</field><field name="search_view_id" ref="view_pashumitra_pet_search"/></record>
 
     <!-- Appointments -->
-    <record id="view_pm_appointment_list" model="ir.ui.view">
-        <field name="name">pm.appointment.list</field>
-        <field name="model">pm.appointment</field>
-        <field name="arch" type="xml">
-            <list decoration-success="state == 'done'" decoration-muted="state == 'cancelled'">
-                <field name="name"/>
-                <field name="pet_id"/>
-                <field name="owner_id"/>
-                <field name="service_type"/>
-                <field name="start_dt"/>
-                <field name="staff_id"/>
-                <field name="room_id"/>
-                <field name="state"/>
-                <field name="total_amount"/>
-            </list>
-        </field>
-    </record>
-    <record id="view_pm_appointment_form" model="ir.ui.view">
-        <field name="name">pm.appointment.form</field>
-        <field name="model">pm.appointment</field>
-        <field name="arch" type="xml">
-            <form>
-                <header>
-                    <button name="action_book" type="object" string="Book" class="btn-primary" invisible="state != 'enquiry'"/>
-                    <button name="action_complete" type="object" string="Complete Visit" class="btn-primary" invisible="state != 'booked'"/>
-                    <field name="state" widget="statusbar" statusbar_visible="enquiry,booked,done,cancelled"/>
-                </header>
-                <sheet>
-                    <group>
-                        <group string="Booking">
-                            <field name="name"/>
-                            <field name="pet_id"/>
-                            <field name="owner_id" readonly="1"/>
-                            <field name="service_type"/>
-                            <field name="is_emergency"/>
-                        </group>
-                        <group string="Schedule">
-                            <field name="start_dt"/>
-                            <field name="end_dt" readonly="1"/>
-                            <field name="staff_id"/>
-                            <field name="room_id"/>
-                        </group>
-                    </group>
-                    <notebook>
-                        <page string="Clinical Notes">
-                            <group>
-                                <field name="symptoms"/>
-                                <field name="visit_weight"/>
-                                <field name="diagnosis"/>
-                                <field name="prescription"/>
-                            </group>
-                        </page>
-                        <page string="Pharmacy &amp; Billing">
-                            <group>
-                                <field name="pharmacy_item_id"/>
-                                <field name="pharmacy_qty"/>
-                                <field name="payment_mode"/>
-                            </group>
-                            <group string="Bill Summary">
-                                <field name="service_fee" readonly="1"/>
-                                <field name="pharmacy_fee" readonly="1"/>
-                                <field name="gst_amount" readonly="1"/>
-                                <field name="total_amount" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
-                </sheet>
-            </form>
-        </field>
-    </record>
-    <record id="action_pm_appointment" model="ir.actions.act_window">
-        <field name="name">Appointments</field>
-        <field name="res_model">pm.appointment</field>
-        <field name="view_mode">list,form</field>
-    </record>
+    <record id="view_pashumitra_appointment_list" model="ir.ui.view"><field name="name">pashumitra.appointment.list</field><field name="model">pashumitra.appointment</field><field name="arch" type="xml"><list><field name="name"/><field name="pet_id"/><field name="owner_id"/><field name="service_type"/><field name="staff_id"/><field name="start_datetime"/><field name="end_datetime"/><field name="state"/></list></field></record>
+    <record id="view_pashumitra_appointment_form" model="ir.ui.view"><field name="name">pashumitra.appointment.form</field><field name="model">pashumitra.appointment</field><field name="arch" type="xml"><form><header><button name="action_start" type="object" string="Start" invisible="state != 'scheduled'"/><button name="action_mark_done" type="object" string="Complete" invisible="state != 'in_progress'"/><button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'"/><field name="state" widget="statusbar"/></header><sheet><group><group><field name="name"/><field name="pet_id"/><field name="owner_id"/><field name="service_type"/></group><group><field name="staff_id"/><field name="room_id"/><field name="start_datetime"/><field name="end_datetime"/></group></group><field name="is_emergency"/><field name="notes"/></sheet></form></field></record>
+    <record id="action_pashumitra_appointment" model="ir.actions.act_window"><field name="name">Appointments</field><field name="res_model">pashumitra.appointment</field><field name="view_mode">list,form</field></record>
 
-    <!-- Boarding -->
-    <record id="view_pm_boarding_list" model="ir.ui.view">
-        <field name="name">pm.boarding.list</field>
-        <field name="model">pm.boarding</field>
-        <field name="arch" type="xml">
-            <list>
-                <field name="pet_id"/>
-                <field name="species"/>
-                <field name="kennel_id"/>
-                <field name="check_in"/>
-                <field name="check_out"/>
-                <field name="nights"/>
-                <field name="advance_paid"/>
-                <field name="balance_due"/>
-                <field name="state"/>
-            </list>
-        </field>
-    </record>
-    <record id="view_pm_boarding_form" model="ir.ui.view">
-        <field name="name">pm.boarding.form</field>
-        <field name="model">pm.boarding</field>
-        <field name="arch" type="xml">
-            <form>
-                <sheet>
-                    <group>
-                        <group string="Reservation">
-                            <field name="pet_id"/>
-                            <field name="species" readonly="1"/>
-                            <field name="kennel_id"/>
-                            <field name="check_in"/>
-                            <field name="check_out"/>
-                            <field name="state"/>
-                        </group>
-                        <group string="Care Instructions">
-                            <field name="special_diet"/>
-                            <field name="morning_meds"/>
-                            <field name="fed_today"/>
-                            <field name="walked_today"/>
-                            <field name="meds_given_today"/>
-                            <field name="photo_sent_today"/>
-                        </group>
-                    </group>
-                    <group string="Boarding Billing">
-                        <field name="nights" readonly="1"/>
-                        <field name="total_with_gst" readonly="1"/>
-                        <field name="advance_due" readonly="1"/>
-                        <field name="advance_paid"/>
-                        <field name="balance_due" readonly="1"/>
-                    </group>
-                </sheet>
-            </form>
-        </field>
-    </record>
-    <record id="action_pm_boarding" model="ir.actions.act_window">
-        <field name="name">Boarding Reservations</field>
-        <field name="res_model">pm.boarding</field>
-        <field name="view_mode">list,form</field>
-    </record>
+    <!-- Medical records and vaccines -->
+    <record id="view_pashumitra_medical_list" model="ir.ui.view"><field name="name">pashumitra.medical.record.list</field><field name="model">pashumitra.medical.record</field><field name="arch" type="xml"><list><field name="visit_date"/><field name="pet_id"/><field name="owner_id"/><field name="vet_id"/><field name="diagnosis"/><field name="next_checkup_date"/></list></field></record>
+    <record id="view_pashumitra_medical_form" model="ir.ui.view"><field name="name">pashumitra.medical.record.form</field><field name="model">pashumitra.medical.record</field><field name="arch" type="xml"><form><sheet><group><field name="pet_id"/><field name="owner_id"/><field name="vet_id"/><field name="visit_date"/><field name="weight_kg"/><field name="next_checkup_date"/></group><group><field name="symptoms"/><field name="diagnosis"/><field name="prescription"/></group></sheet></form></field></record>
+    <record id="action_pashumitra_medical" model="ir.actions.act_window"><field name="name">Medical Records</field><field name="res_model">pashumitra.medical.record</field><field name="view_mode">list,form</field></record>
+    <record id="view_pashumitra_vaccine_list" model="ir.ui.view"><field name="name">pashumitra.vaccine.list</field><field name="model">pashumitra.vaccine</field><field name="arch" type="xml"><list><field name="pet_id"/><field name="owner_id"/><field name="vaccine_name"/><field name="date_given"/><field name="next_due_date"/><field name="is_due_soon"/></list></field></record>
+    <record id="view_pashumitra_vaccine_form" model="ir.ui.view"><field name="name">pashumitra.vaccine.form</field><field name="model">pashumitra.vaccine</field><field name="arch" type="xml"><form><sheet><group><field name="pet_id"/><field name="owner_id"/><field name="vaccine_name"/><field name="date_given"/><field name="next_due_date"/><field name="is_due_soon"/></group></sheet></form></field></record>
+    <record id="action_pashumitra_vaccine" model="ir.actions.act_window"><field name="name">Vaccinations</field><field name="res_model">pashumitra.vaccine</field><field name="view_mode">list,form</field></record>
 
-    <!-- Main navigation -->
+    <!-- Boarding and resources -->
+    <record id="view_pashumitra_boarding_list" model="ir.ui.view"><field name="name">pashumitra.boarding.list</field><field name="model">pashumitra.boarding</field><field name="arch" type="xml"><list><field name="pet_id"/><field name="owner_id"/><field name="kennel_id"/><field name="check_in"/><field name="check_out"/><field name="nights"/><field name="total_fee"/><field name="state"/></list></field></record>
+    <record id="view_pashumitra_boarding_form" model="ir.ui.view"><field name="name">pashumitra.boarding.form</field><field name="model">pashumitra.boarding</field><field name="arch" type="xml"><form><header><button name="action_check_in" type="object" string="Check In" invisible="state != 'booked'"/><button name="action_check_out" type="object" string="Check Out" invisible="state != 'checked_in'"/><button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'"/><field name="state" widget="statusbar"/></header><sheet><group><group><field name="pet_id"/><field name="owner_id"/><field name="kennel_id"/></group><group><field name="check_in"/><field name="check_out"/><field name="nights"/><field name="advance_paid"/><field name="total_fee"/><field name="balance_due"/></group></group><notebook><page string="Care Instructions"><field name="special_diet"/><field name="medication_notes"/><field name="feeding_done"/><field name="medication_done"/></page></notebook></sheet></form></field></record>
+    <record id="action_pashumitra_boarding" model="ir.actions.act_window"><field name="name">Boarding</field><field name="res_model">pashumitra.boarding</field><field name="view_mode">list,form</field></record>
+    <record id="view_pashumitra_room_list" model="ir.ui.view"><field name="name">pashumitra.room.list</field><field name="model">pashumitra.room</field><field name="arch" type="xml"><list><field name="name"/><field name="room_type"/></list></field></record>
+    <record id="view_pashumitra_kennel_list" model="ir.ui.view"><field name="name">pashumitra.kennel.list</field><field name="model">pashumitra.kennel</field><field name="arch" type="xml"><list><field name="name"/><field name="species"/></list></field></record>
+    <record id="action_pashumitra_room" model="ir.actions.act_window"><field name="name">Rooms &amp; Bays</field><field name="res_model">pashumitra.room</field><field name="view_mode">list,form</field></record>
+    <record id="action_pashumitra_kennel" model="ir.actions.act_window"><field name="name">Kennels</field><field name="res_model">pashumitra.kennel</field><field name="view_mode">list,form</field></record>
+
+    <!-- Billing -->
+    <record id="view_pashumitra_invoice_list" model="ir.ui.view"><field name="name">pashumitra.invoice.list</field><field name="model">pashumitra.invoice</field><field name="arch" type="xml"><list><field name="name"/><field name="owner_id"/><field name="invoice_date"/><field name="service_category"/><field name="total_amount"/><field name="amount_paid"/><field name="balance_due"/><field name="state"/></list></field></record>
+    <record id="view_pashumitra_invoice_form" model="ir.ui.view"><field name="name">pashumitra.invoice.form</field><field name="model">pashumitra.invoice</field><field name="arch" type="xml"><form><sheet><group><group><field name="name"/><field name="owner_id"/><field name="invoice_date"/><field name="service_category"/></group><group><field name="medical_amount"/><field name="pharmacy_product_id"/><field name="pharmacy_qty"/><field name="grooming_boarding_amount"/></group></group><group string="Totals"><field name="pharmacy_amount"/><field name="discount_amount"/><field name="gst_amount"/><field name="total_amount"/><field name="amount_paid"/><field name="balance_due"/></group><field name="payment_mode"/><field name="state"/></sheet></form></field></record>
+    <record id="action_pashumitra_invoice" model="ir.actions.act_window"><field name="name">Invoices</field><field name="res_model">pashumitra.invoice</field><field name="view_mode">list,form</field></record>
+
+    <!-- Navigation -->
     <menuitem id="menu_pashumitra_root" name="PashuMitra" sequence="10"/>
-    <menuitem id="menu_pashumitra_pets" name="Pets" parent="menu_pashumitra_root" action="action_pm_pet" sequence="10"/>
-    <menuitem id="menu_pashumitra_appointments" name="Appointments" parent="menu_pashumitra_root" action="action_pm_appointment" sequence="20"/>
-    <menuitem id="menu_pashumitra_vaccinations" name="Vaccinations" parent="menu_pashumitra_root" action="action_pm_vaccine" sequence="30"/>
-    <menuitem id="menu_pashumitra_boarding" name="Boarding" parent="menu_pashumitra_root" action="action_pm_boarding" sequence="40"/>
-    <menuitem id="menu_pashumitra_inventory" name="Pharmacy Inventory" parent="menu_pashumitra_root" action="action_pm_inventory" sequence="50"/>
-    <menuitem id="menu_pashumitra_resources" name="Staff &amp; Facilities" parent="menu_pashumitra_root" action="action_pm_resource" sequence="60"/>
+    <menuitem id="menu_pashumitra_operations" name="Clinic Operations" parent="menu_pashumitra_root" sequence="10"/>
+    <menuitem id="menu_pashumitra_pet" name="Pets" parent="menu_pashumitra_operations" action="action_pashumitra_pet" sequence="10"/>
+    <menuitem id="menu_pashumitra_appointment" name="Appointments" parent="menu_pashumitra_operations" action="action_pashumitra_appointment" sequence="20"/>
+    <menuitem id="menu_pashumitra_medical" name="Medical Records" parent="menu_pashumitra_operations" action="action_pashumitra_medical" sequence="30"/>
+    <menuitem id="menu_pashumitra_vaccine" name="Vaccinations" parent="menu_pashumitra_operations" action="action_pashumitra_vaccine" sequence="40"/>
+    <menuitem id="menu_pashumitra_boarding" name="Boarding" parent="menu_pashumitra_operations" action="action_pashumitra_boarding" sequence="50"/>
+    <menuitem id="menu_pashumitra_resources" name="Resources" parent="menu_pashumitra_operations" sequence="60"/>
+    <menuitem id="menu_pashumitra_rooms" name="Rooms &amp; Bays" parent="menu_pashumitra_resources" action="action_pashumitra_room" sequence="10"/>
+    <menuitem id="menu_pashumitra_kennels" name="Kennels" parent="menu_pashumitra_resources" action="action_pashumitra_kennel" sequence="20"/>
+    <menuitem id="menu_pashumitra_billing" name="Billing" parent="menu_pashumitra_root" action="action_pashumitra_invoice" sequence="20"/>
 </odoo>

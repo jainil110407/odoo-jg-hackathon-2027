@@ -1,14 +1,18 @@
 {
-    "name": "Hackathon Project",
+    "name": "PashuMitra - Pet Care & Veterinary Clinic Management",
     "version": "20.0.1.0.0",
-    "summary": "Odoo x JG University Hackathon 2027 Module",
-    "category": "Productivity",
-    "author": "Jainil Prajapati",
+    "summary": "Pet parent, veterinary, grooming, boarding and pharmacy management",
+    "category": "Services",
+    "author": "PashuMitra Hackathon Team",
+    "license": "LGPL-3",
     "depends": ["base"],
     "data": [
         "security/ir.access.csv",
-        "views/pashumitra_views.xml",
+        "views/pashumitra_views.xml"
+    ],
+    "demo": [
+        "data/demo.xml"
     ],
     "installable": True,
-    "application": True,
+    "application": True
 }

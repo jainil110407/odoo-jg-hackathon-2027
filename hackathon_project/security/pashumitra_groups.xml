@@ -6,7 +6,6 @@
     </record>
     <record id="group_pashumitra_manager" model="res.groups">
         <field name="name">PashuMitra Manager</field>
-        <field name="category_id" ref="base.module_category_services"/>
         <field name="implied_ids" eval="[(4, ref('group_pashumitra_staff'))]"/>
     </record>
 </odoo>

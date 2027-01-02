@@ -77,6 +77,31 @@ class PashuAppointment(models.Model):
                     "Anxious or reactive dogs must be assigned to a Senior Groomer."
                 )
 
+    @api.constrains('service_type', 'staff_id', 'room_id')
+    def _check_staff_and_room_type(self):
+        for rec in self:
+            if not rec.staff_id or not rec.room_id:
+                continue
+            expected_role = 'groomer' if rec.service_type == 'grooming' else 'vet'
+            if rec.staff_id.pashu_role and rec.staff_id.pashu_role != expected_role:
+                raise ValidationError(
+                    "Select a %s for this appointment." % expected_role
+                )
+            expected_room = 'grooming' if rec.service_type == 'grooming' else 'consultation'
+            if rec.room_id.room_type != expected_room:
+                raise ValidationError(
+                    "Select a %s room for this appointment."
+                    % expected_room
+                )
+            if (
+                (rec.staff_id.attendance_status
+                 and rec.staff_id.attendance_status != 'present')
+                or not rec.staff_id.is_available_today
+            ):
+                raise ValidationError(
+                    "The selected staff member is not marked available."
+                )
+
     @api.constrains('start_datetime', 'end_datetime', 'staff_id', 'room_id', 'state')
     def _check_no_double_booking(self):
         for rec in self:

@@ -21,6 +21,8 @@ Built on **Odoo 20** for the **Odoo x JG University Hackathon 2027** (Ahmedabad)
 odoo-jg-hackathon-2027/
 ├── .gitignore
 ├── README.md
+└── migration_reference/
+    ├── pahumitra_legacy_pm_models.py
 └── hackathon_project/
     ├── __init__.py
     ├── __manifest__.py

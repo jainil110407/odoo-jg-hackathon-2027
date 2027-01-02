@@ -7,7 +7,7 @@
     "depends": ["base"],
     "data": [
         "security/ir.access.csv",
-        "views/base_views.xml",
+        "views/pashumitra_views.xml",
     ],
     "installable": True,
     "application": True,

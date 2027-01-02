@@ -5,7 +5,7 @@
     "category": "Services",
     "author": "PashuMitra Hackathon Team",
     "license": "LGPL-3",
-    "depends": ["base"],
+    "depends": ["base", "hr", "product", "mail"],
     "data": [
         "security/ir.access.csv",
         "views/pashumitra_views.xml"

@@ -100,9 +100,7 @@ class PashuInvoice(models.Model):
             if vals.get('name', 'New') == 'New':
                 vals['name'] = self.env['ir.sequence'].next_by_code(
                     'pashumitra.invoice'
-                ) or 'INV/%s' % self.env['ir.sequence'].next_by_code(
-                    'pashumitra.invoice.fallback'
-                )
+                ) or 'INV/NEW'
         return super().create(vals_list)
 
     @api.onchange('service_category')

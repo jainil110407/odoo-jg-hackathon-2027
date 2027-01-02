@@ -13,11 +13,17 @@ class PashuPetLegacyFeatures(models.Model):
     _inherit = 'pashumitra.pet'
 
     has_wellness_plan = fields.Boolean(string='Annual Wellness Plan')
+
     vaccine_ids = fields.One2many(
-        'pashumitra.vaccine', 'pet_id', string='Vaccinations'
+        'pashumitra.vaccine',
+        'pet_id',
+        string='Vaccinations',
     )
+
     visit_ids = fields.One2many(
-        'pashumitra.appointment', 'pet_id', string='Visits & Appointments'
+        'pashumitra.appointment',
+        'pet_id',
+        string='Visits & Appointments',
     )
 
 
@@ -25,38 +31,62 @@ class PashuAppointmentLegacyFeatures(models.Model):
     _inherit = 'pashumitra.appointment'
 
     service_type = fields.Selection(
-        selection_add=[('wellness', 'Annual Wellness Plan (₹8,000/year)')],
+        selection_add=[
+            ('wellness', 'Annual Wellness Plan (₹8,000/year)')
+        ],
         ondelete={'wellness': 'set default'},
     )
+
     symptoms = fields.Text(string='Symptoms')
     visit_weight = fields.Float(string='Recorded Weight (kg)')
     diagnosis = fields.Text(string='Diagnosis')
     prescription = fields.Text(string='Prescription')
+
     pharmacy_product_id = fields.Many2one(
-        'product.template', string='Prescribed Pharmacy Item'
+        'product.template',
+        string='Prescribed Pharmacy Item',
     )
-    pharmacy_qty = fields.Float(string='Pharmacy Quantity', default=1.0)
+
+    pharmacy_qty = fields.Float(
+        string='Pharmacy Quantity',
+        default=1.0,
+    )
+
     payment_mode = fields.Selection(
-        [('upi', 'UPI'), ('card', 'Card'), ('cash', 'Cash')],
+        [
+            ('upi', 'UPI'),
+            ('card', 'Card'),
+            ('cash', 'Cash'),
+        ],
         default='upi',
     )
 
     service_fee = fields.Float(
-        compute='_compute_visit_bill', store=True
+        compute='_compute_visit_bill',
+        store=True,
     )
+
     pharmacy_fee = fields.Float(
-        compute='_compute_visit_bill', store=True
+        compute='_compute_visit_bill',
+        store=True,
     )
+
     gst_amount = fields.Float(
-        string='GST 18%', compute='_compute_visit_bill', store=True
+        string='GST 18%',
+        compute='_compute_visit_bill',
+        store=True,
     )
+
     total_amount = fields.Float(
-        string='Grand Total', compute='_compute_visit_bill', store=True
+        string='Grand Total',
+        compute='_compute_visit_bill',
+        store=True,
     )
 
     @api.depends(
         'service_type',
         'pharmacy_product_id',
+        'pharmacy_product_id.list_price',
         'pharmacy_qty',
         'pet_id.owner_id.has_wellness_plan',
     )
@@ -71,26 +101,36 @@ class PashuAppointmentLegacyFeatures(models.Model):
         for rec in self:
             service = prices.get(rec.service_type, 0.0)
 
-            if (
-                rec.service_type == 'vet'
+            has_plan = (
+                rec.pet_id
+                and rec.pet_id.owner_id
                 and rec.pet_id.owner_id.has_wellness_plan
-            ):
+            )
+
+            if rec.service_type == 'vet' and has_plan:
                 service = 0.0
 
             medicine = 0.0
+
             if rec.pharmacy_product_id:
                 medicine = (
-                    rec.pharmacy_product_id.list_price * rec.pharmacy_qty
+                    rec.pharmacy_product_id.list_price
+                    * rec.pharmacy_qty
                 )
 
-            if rec.pet_id.owner_id.has_wellness_plan:
+            if has_plan:
                 medicine *= 0.90
 
             rec.service_fee = service
             rec.pharmacy_fee = medicine
-            rec.gst_amount = round((service + medicine) * 0.18, 2)
+            rec.gst_amount = round(
+                (service + medicine) * 0.18,
+                2,
+            )
+
             rec.total_amount = round(
-                service + medicine + rec.gst_amount, 2
+                service + medicine + rec.gst_amount,
+                2,
             )
 
     @api.constrains('pharmacy_qty', 'visit_weight')
@@ -133,32 +173,47 @@ class PashuAppointmentLegacyFeatures(models.Model):
 class PashuBoardingLegacyFeatures(models.Model):
     _inherit = 'pashumitra.boarding'
 
-    morning_meds = fields.Text(string='Medication Instructions')
-    walked_today = fields.Boolean(string='Walked Today')
-    photo_sent_today = fields.Boolean(string='Daily Photo Sent')
+    morning_meds = fields.Text(
+        string='Medication Instructions',
+    )
+
+    walked_today = fields.Boolean(
+        string='Walked Today',
+    )
+
+    photo_sent_today = fields.Boolean(
+        string='Daily Photo Sent',
+    )
 
     total_with_gst = fields.Float(
         string='Total Including GST',
         compute='_compute_boarding_gst',
         store=True,
     )
+
     advance_due = fields.Float(
         string='50% Advance Due',
         compute='_compute_boarding_gst',
         store=True,
     )
+
     advance_paid_flag = fields.Boolean(
-        string='50% Advance Received'
+        string='50% Advance Received',
     )
 
-@api.depends('total_fee')
+    @api.depends('total_fee')
     def _compute_boarding_gst(self):
         for rec in self:
             total = round(rec.total_fee * 1.18, 2)
+
             rec.total_with_gst = total
             rec.advance_due = round(total * 0.5, 2)
 
-    @api.constrains('advance_paid', 'check_in', 'check_out')
+    @api.constrains(
+        'advance_paid',
+        'check_in',
+        'check_out',
+    )
     def _check_boarding_legacy_values(self):
         for rec in self:
             if rec.advance_paid < 0:

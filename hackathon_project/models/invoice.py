@@ -191,6 +191,23 @@ class PashuInvoice(models.Model):
                         'stock-controlled pharmacy items.'
                     )
 
+    def write(self, vals):
+        protected_fields = {
+            'owner_id',
+            'service_category',
+            'medical_amount',
+            'pharmacy_product_id',
+            'pharmacy_qty',
+            'grooming_boarding_amount',
+        }
+        if protected_fields.intersection(vals):
+            if any(rec.state != 'draft' for rec in self):
+                raise UserError(
+                    'Invoice lines cannot be changed after confirmation. '
+                    'Create a credit note or a new invoice for corrections.'
+                )
+        return super().write(vals)
+
     def action_confirm_and_deduct_stock(self):
         for rec in self:
             if rec.state != 'draft':

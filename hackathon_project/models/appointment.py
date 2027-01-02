@@ -83,7 +83,7 @@ class PashuAppointment(models.Model):
             if not rec.staff_id or not rec.room_id:
                 continue
             expected_role = 'groomer' if rec.service_type == 'grooming' else 'vet'
-            if rec.staff_id.pashu_role and rec.staff_id.pashu_role != expected_role:
+            if rec.staff_id.pashu_role != expected_role:
                 raise ValidationError(
                     "Select a %s for this appointment." % expected_role
                 )

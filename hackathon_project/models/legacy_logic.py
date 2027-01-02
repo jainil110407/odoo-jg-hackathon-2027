@@ -39,8 +39,9 @@ class PashuAppointmentLegacyFeatures(models.Model):
     pharmacy_product_id = fields.Many2one(
         'product.template',
         string='Prescribed Pharmacy Item',
+        domain="[('pashu_category', 'in', ('medicine', 'food'))]",
     )
-    pharmacy_qty = fields.Float(string='Pharmacy Quantity', default=0.0)
+    pharmacy_qty = fields.Integer(string='Pharmacy Quantity', default=0)
     payment_mode = fields.Selection(
         [('upi', 'UPI'), ('card', 'Card'), ('cash', 'Cash')],
         string='Payment Mode',
@@ -105,8 +106,6 @@ class PashuAppointmentLegacyFeatures(models.Model):
                 raise ValidationError(
                     'Pharmacy quantity and visit weight cannot be negative.'
                 )
-            if rec.pharmacy_qty % 1:
-                raise ValidationError('Pharmacy quantity must be a whole number.')
             if rec.pharmacy_qty and not rec.pharmacy_product_id:
                 raise ValidationError(
                     'Select a pharmacy item before entering a quantity.'

@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pashumitra_frontend_home" name="PashuMitra Frontend Home">
+        <html lang="en">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title>PashuMitra — Pet Care &amp; Veterinary Clinic</title>
+                <link rel="stylesheet" href="/hackathon_project/static/src/css/pashumitra_frontend.css"/>
+            </head>
+            <body>
+                <!-- Sticky Header -->
+                <header class="pm-header">
+                    <div class="pm-container pm-nav-wrap">
+                        <a href="/" class="pm-brand">
+                            <span class="pm-brand-mark" aria-hidden="true">PM</span>
+                            <span class="pm-brand-text">
+                                <strong>PashuMitra</strong>
+                                <small>Pet Care &amp; Vet Clinic</small>
+                            </span>
+                        </a>
+
+                        <button type="button" class="pm-menu-btn" id="pmMenuBtn" aria-label="Toggle navigation">
+                            <span></span><span></span><span></span>
+                        </button>
+
+                        <nav class="pm-nav" id="pmNav">
+                            <a href="#services">Services</a>
+                            <a href="#boarding">Boarding</a>
+                            <a href="#team">Care Team</a>
+                            <a href="#pharmacy">Pharmacy</a>
+                            <a href="#book" class="pm-nav-cta">Book Visit</a>
+                            <a href="/odoo" class="pm-nav-staff">
+                                <t t-if="is_logged_in">Staff Portal</t>
+                                <t t-else="">Staff Login</t>
+                            </a>
+                        </nav>
+                    </div>
+                </header>
+
+                <!-- Hero -->
+                <section class="pm-hero">
+                    <div class="pm-container pm-hero-grid">
+                        <div class="pm-hero-copy">
+                            <span class="pm-eyebrow">Veterinary Clinic • Grooming • Boarding • Pharmacy</span>
+                            <h1>Compassionate care for every paw, nose, and purr.</h1>
+                            <p class="pm-hero-lead">
+                                From routine check-ups and vaccinations to gentle grooming, species-matched
+                                boarding kennels, and an in-house pharmacy — everything your pet needs under one roof.
+                            </p>
+                            <div class="pm-hero-actions">
+                                <a href="#book" class="pm-btn pm-btn-primary">Book an Appointment</a>
+                                <a href="#services" class="pm-btn pm-btn-secondary">Explore Services</a>
+                            </div>
+                        </div>
+
+                        <div class="pm-hero-card">
+                            <div class="pm-hero-card-title">Live Clinic Snapshot</div>
+                            <div class="pm-stats-grid">
+                                <div class="pm-stat">
+                                    <span class="pm-stat-val"><t t-out="pets_count"/></span>
+                                    <span class="pm-stat-lbl">Pets Registered</span>
+                                </div>
+                                <div class="pm-stat">
+                                    <span class="pm-stat-val"><t t-out="team_count"/></span>
+                                    <span class="pm-stat-lbl">Vets &amp; Groomers</span>
+                                </div>
+                                <div class="pm-stat">
+                                    <span class="pm-stat-val"><t t-out="kennels_count"/></span>
+                                    <span class="pm-stat-lbl">Boarding Kennels</span>
+                                </div>
+                                <div class="pm-stat">
+                                    <span class="pm-stat-val"><t t-out="pharmacy_count"/></span>
+                                    <span class="pm-stat-lbl">Pharmacy Items</span>
+                                </div>
+                            </div>
+                            <div class="pm-hero-note">
+                                Connected live to your Odoo 20 database •
+                                <a href="/odoo">Open Backend</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Services -->
+                <section class="pm-section" id="services">
+                    <div class="pm-container">
+                        <div class="pm-section-head">
+                            <span class="pm-kicker">Services &amp; Plans</span>
+                            <h2>Clear, honest care packages</h2>
+                            <p>Every visit updates your pet's digital health card, weight history, and vaccination schedule.</p>
+                        </div>
+
+                        <div class="pm-cards-grid">
+                            <article class="pm-card">
+                                <div class="pm-card-badge">Vet Care</div>
+                                <h3>Vet Consultation</h3>
+                                <p class="pm-price">₹500 <span>/ 20 min</span></p>
+                                <p class="pm-card-desc">Thorough physical exam, diagnosis, digital prescription, and follow-up reminders.</p>
+                                <a href="#book" class="pm-link-btn" data-service="Vet Consultation">Book Consultation →</a>
+                            </article>
+
+                            <article class="pm-card">
+                                <div class="pm-card-badge pm-badge-amber">Grooming</div>
+                                <h3>Full Grooming Session</h3>
+                                <p class="pm-price">₹1,500 <span>/ 60 min</span></p>
+                                <p class="pm-card-desc">Bath, coat trim, nail care, and ear cleaning. Anxious pets are paired with Senior Groomers.</p>
+                                <a href="#book" class="pm-link-btn" data-service="Full Grooming Session">Book Grooming →</a>
+                            </article>
+
+                            <article class="pm-card">
+                                <div class="pm-card-badge">Starter</div>
+                                <h3>Puppy Starter Pack</h3>
+                                <p class="pm-price">₹4,500 <span>/ bundle</span></p>
+                                <p class="pm-card-desc">Initial health check, core vaccinations, deworming guidance, and nutrition plan.</p>
+                                <a href="#book" class="pm-link-btn" data-service="Puppy Starter Pack">Book Starter Pack →</a>
+                            </article>
+
+                            <article class="pm-card pm-card-featured">
+                                <div class="pm-card-badge pm-badge-featured">Best Value</div>
+                                <h3>Annual Wellness Plan</h3>
+                                <p class="pm-price">₹8,000 <span>/ year</span></p>
+                                <p class="pm-card-desc">Unlimited routine vet consultations plus <strong>10% off</strong> in-house pharmacy medicines and food.</p>
+                                <a href="#book" class="pm-link-btn" data-service="Annual Wellness Plan">Enquire About Plan →</a>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Boarding -->
+                <section class="pm-section pm-section-alt" id="boarding">
+                    <div class="pm-container pm-split">
+                        <div>
+                            <span class="pm-kicker">Safe Stays</span>
+                            <h2>Species-matched boarding kennels</h2>
+                            <p class="pm-body">
+                                Our boarding wing separates dogs and cats into dedicated, overlap-protected kennels
+                                with daily feeding notes, medication tracking, walks, and photo updates for pet parents.
+                            </p>
+                            <div class="pm-pill-row">
+                                <span class="pm-pill"><t t-out="dog_kennels"/> Dog Kennels</span>
+                                <span class="pm-pill"><t t-out="cat_kennels"/> Cat Kennels</span>
+                                <span class="pm-pill"><t t-out="rooms_count"/> Clinic Rooms &amp; Bays</span>
+                            </div>
+                        </div>
+                        <div class="pm-boarding-box">
+                            <div class="pm-boarding-price">₹900 <span>/ night</span></div>
+                            <ul class="pm-checklist">
+                                <li>Dedicated dog &amp; cat zones</li>
+                                <li>Special diet &amp; medication logs</li>
+                                <li>Daily walk &amp; photo check-ins</li>
+                                <li>Transparent GST &amp; advance balance</li>
+                            </ul>
+                            <a href="#book" class="pm-btn pm-btn-primary pm-btn-block" data-service="Pet Boarding">Reserve a Kennel</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Team -->
+                <section class="pm-section" id="team">
+                    <div class="pm-container">
+                        <div class="pm-section-head">
+                            <span class="pm-kicker">Our Care Team</span>
+                            <h2>Experienced vets, groomers &amp; clinic staff</h2>
+                            <p>Availability is synced live from your Odoo HR directory.</p>
+                        </div>
+
+                        <t t-if="team">
+                            <div class="pm-team-grid">
+                                <t t-foreach="team" t-as="member">
+                                    <article class="pm-team-card">
+                                        <div class="pm-avatar" aria-hidden="true">
+                                            <t t-out="(member.name or 'P')[:1].upper()"/>
+                                        </div>
+                                        <h3><t t-out="member.name"/></h3>
+                                        <p class="pm-role">
+                                            <t t-if="member.pashu_role == 'vet'">Veterinarian</t>
+                                            <t t-elif="member.pashu_role == 'groomer'">
+                                                <t t-if="member.is_senior">Senior Groomer</t>
+                                                <t t-else="">Groomer</t>
+                                            </t>
+                                            <t t-else="">Clinic Staff</t>
+                                        </p>
+                                        <span t-attf-class="pm-status #{member.is_available_today and member.attendance_status == 'present' and 'pm-status-ok' or 'pm-status-off'}">
+                                            <t t-if="member.is_available_today and member.attendance_status == 'present'">Available Today</t>
+                                            <t t-else="">Currently Unavailable</t>
+                                        </span>
+                                    </article>
+                                </t>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="pm-empty">
+                                No clinic staff profiles yet. Add employees with a <strong>Clinic Role</strong> in
+                                <a href="/odoo">Odoo → Employees</a> and they will appear here automatically.
+                            </div>
+                        </t>
+                    </div>
+                </section>
+
+                <!-- Pharmacy -->
+                <section class="pm-section pm-section-alt" id="pharmacy">
+                    <div class="pm-container">
+                        <div class="pm-section-head">
+                            <span class="pm-kicker">In-House Pharmacy</span>
+                            <h2>Medicines, vaccines &amp; nutrition</h2>
+                            <p>Stock levels update automatically when clinic invoices are confirmed.</p>
+                        </div>
+
+                        <t t-if="pharmacy_items">
+                            <div class="pm-table-wrap">
+                                <table class="pm-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Item</th>
+                                            <th>Category</th>
+                                            <th>Price</th>
+                                            <th>Availability</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="pharmacy_items" t-as="item">
+                                            <tr>
+                                                <td class="pm-td-strong"><t t-out="item.name"/></td>
+                                                <td>
+                                                    <t t-if="item.pashu_category == 'medicine'">Medicine / Vaccine</t>
+                                                    <t t-elif="item.pashu_category == 'food'">Pet Food</t>
+                                                    <t t-else="">Service</t>
+                                                </td>
+                                                <td>₹<t t-out="'%.2f' % (item.list_price or 0.0)"/></td>
+                                                <td>
+                                                    <span t-attf-class="pm-status #{item.pashu_stock_qty &gt; 0 and (item.is_low_stock and 'pm-status-warn' or 'pm-status-ok') or 'pm-status-off'}">
+                                                        <t t-if="item.pashu_stock_qty &lt;= 0">Out of Stock</t>
+                                                        <t t-elif="item.is_low_stock">Low Stock (<t t-out="item.pashu_stock_qty"/>)</t>
+                                                        <t t-else="">In Stock (<t t-out="item.pashu_stock_qty"/>)</t>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="pm-empty">
+                                No pharmacy items added yet. Tag products as <strong>Medicine / Vaccine</strong> or
+                                <strong>Pet Food</strong> in <a href="/odoo">Odoo → Products</a> to list them here.
+                            </div>
+                        </t>
+                    </div>
+                </section>
+
+                <!-- Booking Form -->
+                <section class="pm-section" id="book">
+                    <div class="pm-container pm-book-grid">
+                        <div class="pm-book-info">
+                            <span class="pm-kicker">Book a Visit</span>
+                            <h2>Schedule an appointment or enquiry</h2>
+                            <p class="pm-body">
+                                Submit your pet's details below. Your enquiry and pet profile are saved directly
+                                inside PashuMitra so our front desk can confirm your slot immediately.
+                            </p>
+                            <div class="pm-hours">
+                                <div><strong>Clinic Hours</strong><span>Mon – Sun, 9:00 AM – 8:00 PM</span></div>
+                                <div><strong>Emergency Walk-ins</strong><span>Priority triage available</span></div>
+                                <div><strong>Staff Access</strong><span><a href="/odoo">Open Odoo Clinic Backend →</a></span></div>
+                            </div>
+                        </div>
+
+                        <div class="pm-form-card">
+                            <t t-if="booked">
+                                <div class="pm-alert pm-alert-success">
+                                    <strong>Enquiry received!</strong> Thank you, <t t-out="booked_owner"/>.
+                                    <strong><t t-out="booked_pet"/></strong> has been registered in PashuMitra —
+                                    our clinic team will confirm your appointment shortly.
+                                </div>
+                            </t>
+                            <t t-if="booked_error">
+                                <div class="pm-alert pm-alert-error">
+                                    <t t-out="booked_error"/>
+                                </div>
+                            </t>
+
+                            <form method="post" action="/pashumitra/book" class="pm-form">
+                                <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+
+                                <div class="pm-form-row">
+                                    <div class="pm-field">
+                                        <label for="owner_name">Your Name *</label>
+                                        <input type="text" id="owner_name" name="owner_name" required="required" placeholder="e.g. Priya Sharma"/>
+                                    </div>
+                                    <div class="pm-field">
+                                        <label for="phone">Phone Number *</label>
+                                        <input type="tel" id="phone" name="phone" required="required" placeholder="e.g. +91 98765 43210"/>
+                                    </div>
+                                </div>
+
+                                <div class="pm-form-row">
+                                    <div class="pm-field">
+                                        <label for="email">Email</label>
+                                        <input type="email" id="email" name="email" placeholder="Optional"/>
+                                    </div>
+                                    <div class="pm-field">
+                                        <label for="service">Service</label>
+                                        <select id="service" name="service">
+                                            <option value="Vet Consultation">Vet Consultation (₹500)</option>
+                                            <option value="Full Grooming Session">Full Grooming Session (₹1,500)</option>
+                                            <option value="Puppy Starter Pack">Puppy Starter Pack (₹4,500)</option>
+                                            <option value="Annual Wellness Plan">Annual Wellness Plan (₹8,000/yr)</option>
+                                            <option value="Pet Boarding">Pet Boarding (₹900/night)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="pm-form-row">
+                                    <div class="pm-field">
+                                        <label for="pet_name">Pet Name *</label>
+                                        <input type="text" id="pet_name" name="pet_name" required="required" placeholder="e.g. Bruno"/>
+                                    </div>
+                                    <div class="pm-field">
+                                        <label for="species">Species</label>
+                                        <select id="species" name="species">
+                                            <option value="dog">Dog</option>
+                                            <option value="cat">Cat</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="pm-form-row">
+                                    <div class="pm-field">
+                                        <label for="breed">Breed</label>
+                                        <input type="text" id="breed" name="breed" placeholder="e.g. Labrador"/>
+                                    </div>
+                                    <div class="pm-field">
+                                        <label for="temperament">Temperament</label>
+                                        <select id="temperament" name="temperament">
+                                            <option value="calm">Calm / Friendly</option>
+                                            <option value="anxious">Anxious / Reactive</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="pm-field">
+                                    <label for="notes">Symptoms or Notes</label>
+                                    <textarea id="notes" name="notes" rows="3" placeholder="Preferred date/time, symptoms, or special care instructions..."></textarea>
+                                </div>
+
+                                <button type="submit" class="pm-btn pm-btn-primary pm-btn-block">Submit Enquiry</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="pm-footer">
+                    <div class="pm-container pm-footer-wrap">
+                        <div>
+                            <strong>PashuMitra</strong> — Pet Care &amp; Veterinary Clinic Management
+                        </div>
+                        <div class="pm-footer-links">
+                            <a href="#services">Services</a>
+                            <a href="#boarding">Boarding</a>
+                            <a href="#team">Team</a>
+                            <a href="#pharmacy">Pharmacy</a>
+                            <a href="/odoo">Staff Portal</a>
+                        </div>
+                    </div>
+                </footer>
+
+                <script src="/hackathon_project/static/src/js/pashumitra_frontend.js"></script>
+            </body>
+        </html>
+    </template>
+</odoo>

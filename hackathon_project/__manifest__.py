@@ -11,7 +11,8 @@
         "security/ir.access.csv",
         "data/invoice_sequence.xml",
         "data/cron_reminders.xml",
-        "views/pashumitra_views.xml"
+        "views/pashumitra_views.xml",
+        "views/pashumitra_frontend.xml"
     ],
     "demo": ["data/demo.xml"],
     "installable": True,

@@ -105,6 +105,8 @@ class PashuAppointmentLegacyFeatures(models.Model):
                 raise ValidationError(
                     'Pharmacy quantity and visit weight cannot be negative.'
                 )
+            if rec.pharmacy_qty % 1:
+                raise ValidationError('Pharmacy quantity must be a whole number.')
             if rec.pharmacy_qty and not rec.pharmacy_product_id:
                 raise ValidationError(
                     'Select a pharmacy item before entering a quantity.'
@@ -130,5 +132,6 @@ class PashuAppointmentLegacyFeatures(models.Model):
 class PashuBoardingLegacyFeatures(models.Model):
     _inherit = 'pashumitra.boarding'
 
+    morning_meds = fields.Text(string='Morning Medication')
     walked_today = fields.Boolean(string='Walked Today')
     photo_sent_today = fields.Boolean(string='Daily Photo Sent')

@@ -1,37 +1,65 @@
-# Odoo x JG University Hackathon 2027
-# PashuMitra Pet Care & Veterinary Clinic Management System
+# PashuMitra — Pet Care & Veterinary Clinic Management
 
-Built on **Odoo 20** for the **Odoo x JG University Hackathon 2027** (Ahmedabad). PashuMitra replaces WhatsApp threads, desk registers, and paper vaccine booklets with one clinic, grooming, boarding, inventory, and GST billing platform.
+Odoo 20 addon for pet profiles, veterinary and grooming appointments, medical records, vaccinations, boarding, clinic resources, pharmacy stock, and GST invoices.
 
-## Clinic Capacity & Services
-- **Staff & Facilities:** 3 vets, 4 groomers (including 1 senior groomer), 2 consultation rooms, 1 grooming bay, and 12 boarding kennels (8 dog, 4 cat).
-- **Puppy Starter Pack (INR 4,500):** 3 core vaccinations, deworming, 2 vet check-ups, and 1 beginner bath.
-- **Full Grooming Session (INR 1,500):** 60-minute bath, haircut, nail trim, and ear cleaning.
-- **Annual Wellness Plan (INR 8,000 / year):** Unlimited general consultations, annual booster shots, and 10% off pharmacy items.
-- **Pet Boarding (INR 900 / night):** Overnight stay with 2 meals, walks, and daily photo updates.
+## Addon structure
 
-## Key Workflows Implemented
-1. **Family & Digital Health Card (`pm.pet`, `pm.vaccine`):** Links multiple pets to one pet parent with breed, age, weight, allergies, temperament, vaccination certificates, photos, and automatic 7-day vaccine due-soon alerts.
-2. **Conflict-Free Scheduling (`pm.appointment`, `pm.resource`):** Enforces 20-minute vet slots and 60-minute grooming slots, blocks double-booking of vets, groomers, and rooms, supports emergency walk-ins, and restricts anxious/reactive dogs to the senior groomer.
-3. **Kennel Boarding & Daily Care (`pm.boarding`):** Separates the 8 dog kennels from the 4 cat kennels, blocks overlapping dates, tracks special diet, morning medication, 2 meals, walks, and daily photo updates, and splits billing into 50% advance and check-out balance.
-4. **Pharmacy Stock & GST Billing (`pm.inventory`):** Deducts medicine and pet food stock when appointments complete, flags low-stock and 7-day expiry alerts, applies the 10% wellness plan pharmacy discount, supports UPI, Card, and Cash, and separates service subtotals from pharmacy subtotals with 18% GST.
-
-## Project Structure
 ```text
-odoo-jg-hackathon-2027/
-├── .gitignore
-├── README.md
-└── migration_reference/
-    ├── pahumitra_legacy_pm_models.py
-└── hackathon_project/
-    ├── __init__.py
-    ├── __manifest__.py
-    ├── models/
-    │   ├── __init__.py
-    │   └── pashumitra.py
-    ├── security/
-    │   └── ir.access.csv
-    ├── data/
-    │   └── demo.xml
-    └── views/
-        └── pashumitra_views.xml
+hackathon_project/
+├── __init__.py
+├── __manifest__.py
+├── models/
+│   ├── __init__.py
+│   ├── appointment.py
+│   ├── boarding.py
+│   ├── clinic_resource.py
+│   ├── inherited_models.py
+│   ├── invoice.py
+│   ├── legacy_logic.py
+│   ├── medical_record.py
+│   └── pet.py
+├── security/
+│   ├── ir.access.csv
+│   └── pashumitra_groups.xml
+├── data/
+│   ├── cron_reminders.xml
+│   ├── demo.xml
+│   └── invoice_sequence.xml
+└── views/
+    └── pashumitra_views.xml
+
+migration_reference/
+└── pashumitra_legacy_pm_models.py
+```
+
+## Features
+
+- Pet profiles linked to pet parents, with species, breed, age, weight, allergies, temperament and documents.
+- Vet and grooming appointments with staff/room overlap checks.
+- Medical history, vaccination dates and scheduled reminders.
+- Boarding reservations with species-matched kennels, overlap prevention, care tracking, GST, advance and balance.
+- Pharmacy stock, wellness-plan pharmacy discount, GST invoices and payment tracking.
+- Consultation rooms, grooming bays and dog/cat kennels.
+
+## Security roles
+
+- **PashuMitra Staff:** read, create and update clinic records; deletion is disabled.
+- **PashuMitra Manager:** staff permissions plus deletion rights.
+
+After installation, assign one of these groups to each internal user in Settings → Users & Companies → Users. The manager group implies staff permissions.
+
+## Install / upgrade
+
+1. Copy the complete `hackathon_project` directory into an Odoo addons path.
+2. Restart Odoo and update the Apps list.
+3. Install PashuMitra, or click Upgrade if already installed.
+4. Assign the correct PashuMitra group to each user.
+5. Test in a disposable database before using real clinic data.
+
+## Inventory rule
+
+Stock is deducted when a draft invoice is confirmed. Completing an appointment records the visit and pet weight only; it does not deduct stock. This keeps stock deduction in one place and prevents accidental double deduction through both appointment and invoice workflows.
+
+## Test status
+
+Source-level changes have been prepared, but a live Odoo 20 installation, module upgrade and end-to-end test have not been run. Validate the addon in a disposable Odoo 20 database before production use.

@@ -1,154 +1,263 @@
-<odoo noupdate="1">
-    <record id="res_vet_1" model="pm.resource"><field name="name">Dr. Mehta</field><field name="resource_type">vet</field></record>
-    <record id="res_vet_2" model="pm.resource"><field name="name">Dr. Shah</field><field name="resource_type">vet</field></record>
-    <record id="res_vet_3" model="pm.resource"><field name="name">Dr. Desai</field><field name="resource_type">vet</field></record>
+<odoo>
+    <data noupdate="1">
 
-    <record id="res_groomer_sr" model="pm.resource"><field name="name">Riya (Senior Groomer)</field><field name="resource_type">groomer</field><field name="is_senior" eval="True"/></record>
-    <record id="res_groomer_2" model="pm.resource"><field name="name">Karan (Groomer)</field><field name="resource_type">groomer</field></record>
-    <record id="res_groomer_3" model="pm.resource"><field name="name">Neha (Groomer)</field><field name="resource_type">groomer</field></record>
-    <record id="res_groomer_4" model="pm.resource"><field name="name">Amit (Groomer)</field><field name="resource_type">groomer</field></record>
+   
+        <record id="emp_vet_1" model="hr.employee">
+            <field name="name">Dr. Aarav Mehta</field>
+            <field name="pashu_role">vet</field>
+            <field name="is_senior" eval="True"/>
+            <field name="is_available_today" eval="True"/>
+            <field name="attendance_status">present</field>
+            <field name="monthly_salary">85000.0</field>
+        </record>
+        <record id="emp_vet_2" model="hr.employee">
+            <field name="name">Dr. Priya Shah</field>
+            <field name="pashu_role">vet</field>
+            <field name="is_senior" eval="True"/>
+            <field name="is_available_today" eval="True"/>
+            <field name="attendance_status">present</field>
+            <field name="monthly_salary">80000.0</field>
+        </record>
+        <record id="emp_vet_3" model="hr.employee">
+            <field name="name">Dr. Rohan Desai</field>
+            <field name="pashu_role">vet</field>
+            <field name="is_senior" eval="False"/>
+            <field name="is_available_today" eval="False"/>
+            <field name="attendance_status">leave</field>
+            <field name="monthly_salary">65000.0</field>
+        </record>
 
-    <record id="res_room_1" model="pm.resource"><field name="name">Consultation Room 1</field><field name="resource_type">room</field></record>
-    <record id="res_room_2" model="pm.resource"><field name="name">Consultation Room 2</field><field name="resource_type">room</field></record>
-    <record id="res_bay_1" model="pm.resource"><field name="name">Grooming Bay 1</field><field name="resource_type">bay</field></record>
+        <record id="emp_groomer_1" model="hr.employee">
+            <field name="name">Karan Patel (Senior Groomer)</field>
+            <field name="pashu_role">groomer</field>
+            <field name="is_senior" eval="True"/>
+            <field name="is_available_today" eval="True"/>
+            <field name="attendance_status">present</field>
+            <field name="monthly_salary">35000.0</field>
+        </record>
+        <record id="emp_groomer_2" model="hr.employee">
+            <field name="name">Sneha Joshi</field>
+            <field name="pashu_role">groomer</field>
+            <field name="is_senior" eval="False"/>
+            <field name="is_available_today" eval="True"/>
+            <field name="attendance_status">present</field>
+            <field name="monthly_salary">26000.0</field>
+        </record>
+        <record id="emp_groomer_3" model="hr.employee">
+            <field name="name">Vikas Nair</field>
+            <field name="pashu_role">groomer</field>
+            <field name="is_senior" eval="False"/>
+            <field name="is_available_today" eval="True"/>
+            <field name="attendance_status">present</field>
+            <field name="monthly_salary">25000.0</field>
+        </record>
+        <record id="emp_groomer_4" model="hr.employee">
+            <field name="name">Neha Verma</field>
+            <field name="pashu_role">groomer</field>
+            <field name="is_senior" eval="False"/>
+            <field name="is_available_today" eval="False"/>
+            <field name="attendance_status">sick</field>
+            <field name="monthly_salary">25000.0</field>
+        </record>
 
-    <record id="res_dog_k1" model="pm.resource"><field name="name">Dog Kennel 1</field><field name="resource_type">kennel_dog</field></record>
-    <record id="res_dog_k2" model="pm.resource"><field name="name">Dog Kennel 2</field><field name="resource_type">kennel_dog</field></record>
-    <record id="res_dog_k3" model="pm.resource"><field name="name">Dog Kennel 3</field><field name="resource_type">kennel_dog</field></record>
-    <record id="res_dog_k4" model="pm.resource"><field name="name">Dog Kennel 4</field><field name="resource_type">kennel_dog</field></record>
-    <record id="res_dog_k5" model="pm.resource"><field name="name">Dog Kennel 5</field><field name="resource_type">kennel_dog</field></record>
-    <record id="res_dog_k6" model="pm.resource"><field name="name">Dog Kennel 6</field><field name="resource_type">kennel_dog</field></record>
-    <record id="res_dog_k7" model="pm.resource"><field name="name">Dog Kennel 7</field><field name="resource_type">kennel_dog</field></record>
-    <record id="res_dog_k8" model="pm.resource"><field name="name">Dog Kennel 8</field><field name="resource_type">kennel_dog</field></record>
+        <!-- ============================================================ -->
+        <!-- 2. CLINIC ROOMS (pashumitra.room): 2 Consult + 1 Grooming    -->
+        <!-- ============================================================ -->
+        <record id="room_consult_1" model="pashumitra.room">
+            <field name="name">Consultation Room 1</field>
+            <field name="room_type">consultation</field>
+        </record>
+        <record id="room_consult_2" model="pashumitra.room">
+            <field name="name">Consultation Room 2</field>
+            <field name="room_type">consultation</field>
+        </record>
+        <record id="room_groom_1" model="pashumitra.room">
+            <field name="name">Grooming Bay 1</field>
+            <field name="room_type">grooming</field>
+        </record>
 
-    <record id="res_cat_k1" model="pm.resource"><field name="name">Cat Kennel 1</field><field name="resource_type">kennel_cat</field></record>
-    <record id="res_cat_k2" model="pm.resource"><field name="name">Cat Kennel 2</field><field name="resource_type">kennel_cat</field></record>
-    <record id="res_cat_k3" model="pm.resource"><field name="name">Cat Kennel 3</field><field name="resource_type">kennel_cat</field></record>
-    <record id="res_cat_k4" model="pm.resource"><field name="name">Cat Kennel 4</field><field name="resource_type">kennel_cat</field></record>
+        <!-- ============================================================ -->
+        <!-- 3. KENNELS (pashumitra.kennel): 8 Dog + 4 Cat                -->
+        <!-- ============================================================ -->
+        <record id="kennel_d1" model="pashumitra.kennel"><field name="name">D-01</field><field name="species">dog</field></record>
+        <record id="kennel_d2" model="pashumitra.kennel"><field name="name">D-02</field><field name="species">dog</field></record>
+        <record id="kennel_d3" model="pashumitra.kennel"><field name="name">D-03</field><field name="species">dog</field></record>
+        <record id="kennel_d4" model="pashumitra.kennel"><field name="name">D-04</field><field name="species">dog</field></record>
+        <record id="kennel_d5" model="pashumitra.kennel"><field name="name">D-05</field><field name="species">dog</field></record>
+        <record id="kennel_d6" model="pashumitra.kennel"><field name="name">D-06</field><field name="species">dog</field></record>
+        <record id="kennel_d7" model="pashumitra.kennel"><field name="name">D-07</field><field name="species">dog</field></record>
+        <record id="kennel_d8" model="pashumitra.kennel"><field name="name">D-08</field><field name="species">dog</field></record>
+        <record id="kennel_c1" model="pashumitra.kennel"><field name="name">C-01</field><field name="species">cat</field></record>
+        <record id="kennel_c2" model="pashumitra.kennel"><field name="name">C-02</field><field name="species">cat</field></record>
+        <record id="kennel_c3" model="pashumitra.kennel"><field name="name">C-03</field><field name="species">cat</field></record>
+        <record id="kennel_c4" model="pashumitra.kennel"><field name="name">C-04</field><field name="species">cat</field></record>
 
-    <record id="inv_tick_flea" model="pm.inventory">
-        <field name="name">Tick &amp; Flea Spot-On</field>
-        <field name="item_kind">medicine</field>
-        <field name="qty_on_hand">2</field>
-        <field name="reorder_level">5</field>
-        <field name="unit_price">650</field>
-        <field name="expiry_date">2027-08-15</field>
-    </record>
-    <record id="inv_rabies_expiring" model="pm.inventory">
-        <field name="name">Rabies Booster Batch (Fridge A)</field>
-        <field name="item_kind">medicine</field>
-        <field name="qty_on_hand">12</field>
-        <field name="reorder_level">5</field>
-        <field name="unit_price">450</field>
-        <field name="expiry_date">2027-01-07</field>
-    </record>
-    <record id="inv_puppy_kibble" model="pm.inventory">
-        <field name="name">Sensitive Stomach Kibble (2 kg)</field>
-        <field name="item_kind">food</field>
-        <field name="qty_on_hand">8</field>
-        <field name="reorder_level">4</field>
-        <field name="unit_price">1200</field>
-        <field name="expiry_date">2027-10-01</field>
-    </record>
+        <!-- ============================================================ -->
+        <!-- 4. PET PARENTS (res.partner)                                 -->
+        <!-- ============================================================ -->
+        <record id="partner_owner_1" model="res.partner">
+            <field name="name">Ananya &amp; Rahul Trivedi</field>
+            <field name="phone">9825011223</field>
+            <field name="email">trivedi.family@example.com</field>
+            <field name="street">Satellite, Ahmedabad</field>
+            <field name="pashu_stage">active</field>
+            <field name="enquiry_source">walkin</field>
+            <field name="has_wellness_plan" eval="True"/>
+            <field name="wellness_expiry">2027-12-31</field>
+        </record>
+        <record id="partner_owner_2" model="res.partner">
+            <field name="name">Siddharth Parmar</field>
+            <field name="phone">9898044556</field>
+            <field name="email">siddharth.p@example.com</field>
+            <field name="street">Navrangpura, Ahmedabad</field>
+            <field name="pashu_stage">enquiry</field>
+            <field name="enquiry_source">phone</field>
+        </record>
 
-    <record id="owner_student" model="res.partner">
-        <field name="name">Kabir Joshi</field>
-        <field name="phone">+91 98250 11001</field>
-        <field name="city">Ahmedabad</field>
-    </record>
-    <record id="owner_couple" model="res.partner">
-        <field name="name">Ananya &amp; Rohan Trivedi</field>
-        <field name="phone">+91 98250 22002</field>
-        <field name="city">Ahmedabad</field>
-    </record>
-    <record id="owner_lab" model="res.partner">
-        <field name="name">Vikram Solanki</field>
-        <field name="phone">+91 98250 33003</field>
-        <field name="city">Ahmedabad</field>
-    </record>
-    <record id="owner_beagle" model="res.partner">
-        <field name="name">Meera Nair</field>
-        <field name="phone">+91 98250 44004</field>
-        <field name="city">Ahmedabad</field>
-    </record>
+        <!-- ============================================================ -->
+        <!-- 5. PETS (pashumitra.pet)                                     -->
+        <!-- ============================================================ -->
+        <record id="pet_bruno" model="pashumitra.pet">
+            <field name="name">Bruno</field>
+            <field name="owner_id" ref="partner_owner_1"/>
+            <field name="species">dog</field>
+            <field name="breed">Golden Retriever</field>
+            <field name="age_months">24</field>
+            <field name="weight_kg">28.5</field>
+            <field name="allergies">Chicken</field>
+            <field name="temperament">calm</field>
+        </record>
+        <record id="pet_max" model="pashumitra.pet">
+            <field name="name">Max</field>
+            <field name="owner_id" ref="partner_owner_1"/>
+            <field name="species">dog</field>
+            <field name="breed">Beagle</field>
+            <field name="age_months">48</field>
+            <field name="weight_kg">12.0</field>
+            <field name="temperament">anxious</field>
+        </record>
+        <record id="pet_milo" model="pashumitra.pet">
+            <field name="name">Milo</field>
+            <field name="owner_id" ref="partner_owner_2"/>
+            <field name="species">dog</field>
+            <field name="breed">Indie Puppy</field>
+            <field name="age_months">3</field>
+            <field name="weight_kg">4.2</field>
+            <field name="temperament">calm</field>
+        </record>
 
-    <record id="pet_indie_puppy" model="pm.pet">
-        <field name="name">Chiku</field>
-        <field name="owner_id" ref="owner_student"/>
-        <field name="species">dog</field>
-        <field name="breed">Indian Pariah (Indie)</field>
-        <field name="age_months">3</field>
-        <field name="weight_kg">4.2</field>
-        <field name="allergies">None noted</field>
-        <field name="temperament">calm</field>
-        <field name="has_wellness_plan" eval="False"/>
-    </record>
-    <record id="pet_golden_1" model="pm.pet">
-        <field name="name">Simba</field>
-        <field name="owner_id" ref="owner_couple"/>
-        <field name="species">dog</field>
-        <field name="breed">Golden Retriever</field>
-        <field name="age_months">30</field>
-        <field name="weight_kg">29.5</field>
-        <field name="allergies">Mild chicken sensitivity</field>
-        <field name="temperament">calm</field>
-        <field name="has_wellness_plan" eval="True"/>
-    </record>
-    <record id="pet_golden_2" model="pm.pet">
-        <field name="name">Nala</field>
-        <field name="owner_id" ref="owner_couple"/>
-        <field name="species">dog</field>
-        <field name="breed">Golden Retriever</field>
-        <field name="age_months">26</field>
-        <field name="weight_kg">26.8</field>
-        <field name="allergies">None noted</field>
-        <field name="temperament">anxious</field>
-        <field name="has_wellness_plan" eval="True"/>
-    </record>
-    <record id="pet_labrador" model="pm.pet">
-        <field name="name">Bruno</field>
-        <field name="owner_id" ref="owner_lab"/>
-        <field name="species">dog</field>
-        <field name="breed">Labrador Retriever</field>
-        <field name="age_months">24</field>
-        <field name="weight_kg">31.0</field>
-        <field name="allergies">Penicillin rash history</field>
-        <field name="temperament">calm</field>
-        <field name="has_wellness_plan" eval="True"/>
-    </record>
-    <record id="pet_beagle" model="pm.pet">
-        <field name="name">Milo</field>
-        <field name="owner_id" ref="owner_beagle"/>
-        <field name="species">dog</field>
-        <field name="breed">Beagle</field>
-        <field name="age_months">48</field>
-        <field name="weight_kg">11.4</field>
-        <field name="allergies">Dairy intolerant</field>
-        <field name="temperament">calm</field>
-        <field name="has_wellness_plan" eval="False"/>
-    </record>
+        <!-- ============================================================ -->
+        <!-- 6. PHARMACY & SERVICE PACKAGES (product.template)            -->
+        <!--    (Includes 1 low-stock item & 1 expiring-soon batch)       -->
+        <!-- ============================================================ -->
+        <record id="prod_tick_flea" model="product.template">
+            <field name="name">Tick &amp; Flea Spot-On</field>
+            <field name="pashu_category">medicine</field>
+            <field name="list_price">650.0</field>
+            <field name="pashu_stock_qty">2</field>
+            <field name="min_threshold">5</field>
+            <field name="expiry_date">2027-08-15</field>
+        </record>
+        <record id="prod_vaccine_7in1" model="product.template">
+            <field name="name">7-in-1 Booster Vaccine</field>
+            <field name="pashu_category">medicine</field>
+            <field name="list_price">900.0</field>
+            <field name="pashu_stock_qty">10</field>
+            <field name="min_threshold">4</field>
+            <field name="expiry_date">2027-01-10</field>
+        </record>
+        <record id="prod_royal_food" model="product.template">
+            <field name="name">Sensitive Diet Dog Food (2kg)</field>
+            <field name="pashu_category">food</field>
+            <field name="list_price">1200.0</field>
+            <field name="pashu_stock_qty">15</field>
+            <field name="min_threshold">5</field>
+            <field name="expiry_date">2027-11-30</field>
+        </record>
+        <record id="prod_srv_puppy" model="product.template">
+            <field name="name">Puppy Starter Pack</field>
+            <field name="type">service</field>
+            <field name="pashu_category">service</field>
+            <field name="list_price">4500.0</field>
+        </record>
+        <record id="prod_srv_grooming" model="product.template">
+            <field name="name">Full Grooming Session</field>
+            <field name="type">service</field>
+            <field name="pashu_category">service</field>
+            <field name="list_price">1500.0</field>
+        </record>
+        <record id="prod_srv_wellness" model="product.template">
+            <field name="name">Annual Wellness Plan</field>
+            <field name="type">service</field>
+            <field name="pashu_category">service</field>
+            <field name="list_price">8000.0</field>
+        </record>
+        <record id="prod_srv_boarding" model="product.template">
+            <field name="name">Pet Boarding (Per Night)</field>
+            <field name="type">service</field>
+            <field name="pashu_category">service</field>
+            <field name="list_price">900.0</field>
+        </record>
 
-    <record id="vac_bruno_booster" model="pm.vaccine">
-        <field name="pet_id" ref="pet_labrador"/>
-        <field name="vaccine_name">7-in-1 Annual Booster</field>
-        <field name="given_date">2026-01-06</field>
-        <field name="due_date">2027-01-06</field>
-    </record>
-    <record id="vac_chiku_core1" model="pm.vaccine">
-        <field name="pet_id" ref="pet_indie_puppy"/>
-        <field name="vaccine_name">DHPPi Core Dose 1</field>
-        <field name="given_date">2026-12-18</field>
-        <field name="due_date">2027-01-08</field>
-    </record>
+        <!-- ============================================================ -->
+        <!-- 7. MEDICAL RECORD & VACCINE TRACKER                          -->
+        <!-- ============================================================ -->
+        <record id="med_record_1" model="pashumitra.medical.record">
+            <field name="pet_id" ref="pet_bruno"/>
+            <field name="vet_id" ref="emp_vet_1"/>
+            <field name="visit_date">2027-01-02</field>
+            <field name="weight_kg">28.5</field>
+            <field name="symptoms">Annual health check-up</field>
+            <field name="diagnosis">Healthy</field>
+            <field name="prescription">Routine multivitamin for 15 days</field>
+            <field name="next_checkup_date">2027-01-05</field>
+        </record>
+        <record id="vaccine_rabies_1" model="pashumitra.vaccine">
+            <field name="pet_id" ref="pet_bruno"/>
+            <field name="vaccine_name">rabies</field>
+            <field name="date_given">2026-01-08</field>
+            <field name="next_due_date">2027-01-08</field>
+        </record>
 
-    <record id="board_milo_3n" model="pm.boarding">
-        <field name="pet_id" ref="pet_beagle"/>
-        <field name="kennel_id" ref="res_dog_k1"/>
-        <field name="check_in">2027-01-02</field>
-        <field name="check_out">2027-01-05</field>
-        <field name="special_diet">Boiled rice and pumpkin twice daily (no dairy)</field>
-        <field name="morning_meds">1 joint chew after morning meal</field>
-        <field name="advance_paid" eval="True"/>
-        <field name="state">checked_in</field>
-    </record>
+        <!-- ============================================================ -->
+        <!-- 8. SAMPLE APPOINTMENT & BOARDING                             -->
+        <!-- ============================================================ -->
+        <record id="appt_1" model="pashumitra.appointment">
+            <field name="name">APPT/001</field>
+            <field name="pet_id" ref="pet_max"/>
+            <field name="service_type">grooming</field>
+            <field name="staff_id" ref="emp_groomer_1"/>
+            <field name="room_id" ref="room_groom_1"/>
+            <field name="start_datetime">2027-01-03 10:00:00</field>
+            <field name="state">scheduled</field>
+            <field name="notes">Anxious dog — assigned to Senior Groomer Karan.</field>
+        </record>
+        <record id="boarding_1" model="pashumitra.boarding">
+            <field name="pet_id" ref="pet_max"/>
+            <field name="kennel_id" ref="kennel_d1"/>
+            <field name="check_in">2027-01-02</field>
+            <field name="check_out">2027-01-05</field>
+            <field name="advance_paid">1350.0</field>
+            <field name="special_diet">Boiled rice and curd twice daily</field>
+            <field name="medication_notes">1/2 tablet after breakfast</field>
+            <field name="state">checked_in</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- 9. SAMPLE GST INVOICE (Wellness Plan 10% Pharmacy Discount)  -->
+        <!-- ============================================================ -->
+        <record id="inv_sample_1" model="pashumitra.invoice">
+            <field name="name">INV/2027/001</field>
+            <field name="owner_id" ref="partner_owner_1"/>
+            <field name="invoice_date">2027-01-02</field>
+            <field name="service_category">consultation</field>
+            <field name="medical_amount">500.0</field>
+            <field name="pharmacy_product_id" ref="prod_royal_food"/>
+            <field name="pharmacy_qty">1</field>
+            <field name="grooming_boarding_amount">0.0</field>
+            <field name="payment_mode">upi</field>
+            <field name="state">draft</field>
+        </record>
+
+    </data>
 </odoo>

@@ -40,7 +40,7 @@ class PashuAppointmentLegacyFeatures(models.Model):
         'product.template',
         string='Prescribed Pharmacy Item',
     )
-    pharmacy_qty = fields.Float(string='Pharmacy Quantity', default=1.0)
+    pharmacy_qty = fields.Float(string='Pharmacy Quantity', default=0.0)
     payment_mode = fields.Selection(
         [('upi', 'UPI'), ('card', 'Card'), ('cash', 'Cash')],
         string='Payment Mode',

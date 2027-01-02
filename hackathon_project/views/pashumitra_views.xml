@@ -605,6 +605,7 @@
 
     <menuitem id="menu_pashumitra_root"
               name="PashuMitra"
+              groups="hackathon_project.group_pashumitra_staff"
               sequence="10"/>
 
     <menuitem id="menu_pashumitra_operations"

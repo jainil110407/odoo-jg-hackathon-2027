@@ -8,6 +8,7 @@
     "depends": ["base", "hr", "product", "mail"],
     "data": [
         "security/ir.access.csv",
+        "data/cron_reminders.xml",
         "views/pashumitra_views.xml"
     ],
     "demo": [

@@ -1,7 +1,8 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_pm_resource_user,pm.resource user,model_pm_resource,base.group_user,1,1,1,1
-access_pm_pet_user,pm.pet user,model_pm_pet,base.group_user,1,1,1,1
-access_pm_vaccine_user,pm.vaccine user,model_pm_vaccine,base.group_user,1,1,1,1
-access_pm_inventory_user,pm.inventory user,model_pm_inventory,base.group_user,1,1,1,1
-access_pm_appointment_user,pm.appointment user,model_pm_appointment,base.group_user,1,1,1,1
-access_pm_boarding_user,pm.boarding user,model_pm_boarding,base.group_user,1,1,1,1
+
+id,name,model_id,group_id/id,operation,domain
+access_pm_resource_user,pm.resource user,pm.resource,base.group_user,crud,
+access_pm_pet_user,pm.pet user,pm.pet,base.group_user,crud,
+access_pm_vaccine_user,pm.vaccine user,pm.vaccine,base.group_user,crud,
+access_pm_inventory_user,pm.inventory user,pm.inventory,base.group_user,crud,
+access_pm_appointment_user,pm.appointment user,pm.appointment,base.group_user,crud,
+access_pm_boarding_user,pm.boarding,pm.boarding,base.group_user,crud,

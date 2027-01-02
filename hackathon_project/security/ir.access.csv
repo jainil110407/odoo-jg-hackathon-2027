@@ -1,8 +1,9 @@
-
-id,name,model_id,group_id/id,operation,domain
-access_pm_resource_user,pm.resource user,pm.resource,base.group_user,crud,
-access_pm_pet_user,pm.pet user,pm.pet,base.group_user,crud,
-access_pm_vaccine_user,pm.vaccine user,pm.vaccine,base.group_user,crud,
-access_pm_inventory_user,pm.inventory user,pm.inventory,base.group_user,crud,
-access_pm_appointment_user,pm.appointment user,pm.appointment,base.group_user,crud,
-access_pm_boarding_user,pm.boarding,pm.boarding,base.group_user,crud,
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pashumitra_pet_user,pashumitra.pet user,model_pashumitra_pet,base.group_user,1,1,1,1
+access_pashumitra_room_user,pashumitra.room user,model_pashumitra_room,base.group_user,1,1,1,1
+access_pashumitra_kennel_user,pashumitra.kennel user,model_pashumitra_kennel,base.group_user,1,1,1,1
+access_pashumitra_appointment_user,pashumitra.appointment user,model_pashumitra_appointment,base.group_user,1,1,1,1
+access_pashumitra_medical_record_user,pashumitra.medical.record user,model_pashumitra_medical_record,base.group_user,1,1,1,1
+access_pashumitra_vaccine_user,pashumitra.vaccine user,model_pashumitra_vaccine,base.group_user,1,1,1,1
+access_pashumitra_boarding_user,pashumitra.boarding user,model_pashumitra_boarding,base.group_user,1,1,1,1
+access_pashumitra_invoice_user,pashumitra.invoice user,model_pashumitra_invoice,base.group_user,1,1,1,1

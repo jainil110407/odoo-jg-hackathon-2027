@@ -28,6 +28,9 @@ hackathon_project/
 └── views/
     └── pashumitra_views.xml
 
+database_backup/
+└── hackathon_dev.zip       # Odoo 20 DB + filestore backup (with demo data)
+
 migration_reference/
 └── pashumitra_legacy_pm_models.py
 ```
@@ -47,6 +50,30 @@ migration_reference/
 - **PashuMitra Manager:** staff permissions plus deletion rights.
 
 After installation, assign one of these groups to each internal user in Settings → Users & Companies → Users. The manager group implies staff permissions.
+
+## Evaluator quick setup (exact demo database & images)
+
+To get the exact same database, sample clinic data, customer/demo records, and profile pictures:
+
+### Option A — Restore the included Odoo 20 backup (recommended)
+
+1. Add this repository directory (`odoo-jg-hackathon-2027`) to your Odoo 20 `addons_path` and restart Odoo.
+2. Open `http://localhost:8069/web/database/manager` → **Restore Database**.
+3. Upload `database_backup/hackathon_dev.zip`, choose a database name (e.g. `hackathon_dev`), and click **Continue**.
+   *(Or via CLI: `odoo-bin db -c /path/to/odoo.conf load hackathon_dev database_backup/hackathon_dev.zip`)*
+4. Open `http://localhost:8069/` (or `/pashumitra`) for the public website, or `http://localhost:8069/web/login` for the backend.
+5. Default administrator login: **`admin` / `admin`**. Assign **PashuMitra Staff** or **PashuMitra Manager** to your user under **Settings → Users & Companies → Users** to manage clinic records in the backend.
+
+### Option B — Fresh install with demo data
+
+1. Add this repository directory to your Odoo 20 `addons_path`.
+2. Initialize a new database with demo data enabled:
+   ```bash
+   odoo-bin -c /path/to/odoo.conf -d hackathon_dev -i base,contacts,hr,product,mail,website,hackathon_project --with-demo --stop-after-init
+   ```
+   *(In Odoo 20, demo data is disabled by default unless `--with-demo` is passed.)*
+3. Start Odoo and open `http://localhost:8069/` (frontend) or `http://localhost:8069/web/login` (backend, default login **`admin` / `admin`**).
+4. Assign the appropriate PashuMitra group to each internal user.
 
 ## Install / upgrade
 

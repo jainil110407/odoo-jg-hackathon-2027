@@ -151,15 +151,12 @@ class PashuBoardingLegacyFeatures(models.Model):
         string='50% Advance Received'
     )
 
-    @api.depends('total_fee', 'advance_paid_flag')
+@api.depends('total_fee')
     def _compute_boarding_gst(self):
         for rec in self:
             total = round(rec.total_fee * 1.18, 2)
             rec.total_with_gst = total
             rec.advance_due = round(total * 0.5, 2)
-
-            if rec.advance_paid_flag and rec.advance_paid <= 0:
-                rec.advance_paid = rec.advance_due
 
     @api.constrains('advance_paid', 'check_in', 'check_out')
     def _check_boarding_legacy_values(self):

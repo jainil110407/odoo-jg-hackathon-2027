@@ -12,7 +12,9 @@ from odoo.exceptions import ValidationError
 class PashuPetLegacyFeatures(models.Model):
     _inherit = 'pashumitra.pet'
 
-    has_wellness_plan = fields.Boolean(string='Annual Wellness Plan')
+    has_wellness_plan = fields.Boolean(
+        string='Annual Wellness Plan'
+    )
 
     vaccine_ids = fields.One2many(
         'pashumitra.vaccine',
@@ -34,13 +36,26 @@ class PashuAppointmentLegacyFeatures(models.Model):
         selection_add=[
             ('wellness', 'Annual Wellness Plan (₹8,000/year)')
         ],
-        ondelete={'wellness': 'set default'},
+        ondelete={
+            'wellness': 'set default',
+        },
     )
 
-    symptoms = fields.Text(string='Symptoms')
-    visit_weight = fields.Float(string='Recorded Weight (kg)')
-    diagnosis = fields.Text(string='Diagnosis')
-    prescription = fields.Text(string='Prescription')
+    symptoms = fields.Text(
+        string='Symptoms'
+    )
+
+    visit_weight = fields.Float(
+        string='Recorded Weight (kg)'
+    )
+
+    diagnosis = fields.Text(
+        string='Diagnosis'
+    )
+
+    prescription = fields.Text(
+        string='Prescription'
+    )
 
     pharmacy_product_id = fields.Many2one(
         'product.template',
@@ -58,15 +73,18 @@ class PashuAppointmentLegacyFeatures(models.Model):
             ('card', 'Card'),
             ('cash', 'Cash'),
         ],
+        string='Payment Mode',
         default='upi',
     )
 
     service_fee = fields.Float(
+        string='Service Fee',
         compute='_compute_visit_bill',
         store=True,
     )
 
     pharmacy_fee = fields.Float(
+        string='Pharmacy Fee',
         compute='_compute_visit_bill',
         store=True,
     )
@@ -99,7 +117,10 @@ class PashuAppointmentLegacyFeatures(models.Model):
         }
 
         for rec in self:
-            service = prices.get(rec.service_type, 0.0)
+            service = prices.get(
+                rec.service_type,
+                0.0,
+            )
 
             has_plan = (
                 rec.pet_id
@@ -107,6 +128,7 @@ class PashuAppointmentLegacyFeatures(models.Model):
                 and rec.pet_id.owner_id.has_wellness_plan
             )
 
+            # Annual wellness plan waives the regular vet consultation fee.
             if rec.service_type == 'vet' and has_plan:
                 service = 0.0
 
@@ -118,11 +140,13 @@ class PashuAppointmentLegacyFeatures(models.Model):
                     * rec.pharmacy_qty
                 )
 
+            # Annual wellness plan gives a 10% pharmacy discount.
             if has_plan:
                 medicine *= 0.90
 
             rec.service_fee = service
             rec.pharmacy_fee = medicine
+
             rec.gst_amount = round(
                 (service + medicine) * 0.18,
                 2,
@@ -133,12 +157,16 @@ class PashuAppointmentLegacyFeatures(models.Model):
                 2,
             )
 
-    @api.constrains('pharmacy_qty', 'visit_weight')
+    @api.constrains(
+        'pharmacy_qty',
+        'visit_weight',
+    )
     def _check_visit_quantities(self):
         for rec in self:
             if rec.pharmacy_qty < 0 or rec.visit_weight < 0:
                 raise ValidationError(
-                    'Pharmacy quantity and visit weight cannot be negative.'
+                    'Pharmacy quantity and visit weight '
+                    'cannot be negative.'
                 )
 
     def action_mark_done(self):
@@ -150,6 +178,7 @@ class PashuAppointmentLegacyFeatures(models.Model):
             ):
                 product = rec.pharmacy_product_id
 
+                # Clinic stock is managed in whole units.
                 if not float(rec.pharmacy_qty).is_integer():
                     raise ValidationError(
                         'Pharmacy quantity must be a whole number '
@@ -162,8 +191,11 @@ class PashuAppointmentLegacyFeatures(models.Model):
                         % product.display_name
                     )
 
-                product.pashu_stock_qty -= int(rec.pharmacy_qty)
+                product.pashu_stock_qty -= int(
+                    rec.pharmacy_qty
+                )
 
+            # Update the pet's weight when the appointment is completed.
             if rec.state != 'done' and rec.visit_weight:
                 rec.pet_id.weight_kg = rec.visit_weight
 
@@ -174,58 +206,13 @@ class PashuBoardingLegacyFeatures(models.Model):
     _inherit = 'pashumitra.boarding'
 
     morning_meds = fields.Text(
-        string='Medication Instructions',
+        string='Medication Instructions'
     )
 
     walked_today = fields.Boolean(
-        string='Walked Today',
+        string='Walked Today'
     )
 
     photo_sent_today = fields.Boolean(
-        string='Daily Photo Sent',
+        string='Daily Photo Sent'
     )
-
-    total_with_gst = fields.Float(
-        string='Total Including GST',
-        compute='_compute_boarding_gst',
-        store=True,
-    )
-
-    advance_due = fields.Float(
-        string='50% Advance Due',
-        compute='_compute_boarding_gst',
-        store=True,
-    )
-
-    advance_paid_flag = fields.Boolean(
-        string='50% Advance Received',
-    )
-
-    @api.depends('total_fee')
-    def _compute_boarding_gst(self):
-        for rec in self:
-            total = round(rec.total_fee * 1.18, 2)
-
-            rec.total_with_gst = total
-            rec.advance_due = round(total * 0.5, 2)
-
-    @api.constrains(
-        'advance_paid',
-        'check_in',
-        'check_out',
-    )
-    def _check_boarding_legacy_values(self):
-        for rec in self:
-            if rec.advance_paid < 0:
-                raise ValidationError(
-                    'Advance paid cannot be negative.'
-                )
-
-            if (
-                rec.check_in
-                and rec.check_out
-                and rec.check_out <= rec.check_in
-            ):
-                raise ValidationError(
-                    'Check-out date must be after check-in date.'
-                )
